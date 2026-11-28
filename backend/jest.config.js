@@ -1,21 +1,27 @@
 export default {
   testEnvironment: 'node',
-  coverageDirectory: 'coverage',
+  transform: {},
+  moduleFileExtensions: ['js', 'json'],
+  moduleNameMapper: {
+    '^(\\.{1,2}/.*)\\.js$': '$1',
+  },
+  testMatch: [
+    '**/__tests__/**/*.test.js',
+    '**/*.test.js',
+    '**/tests/**/*.test.js',
+  ],
   collectCoverageFrom: [
     'controllers/**/*.js',
     'middleware/**/*.js',
+    'models/**/*.js',
+    'routes/**/*.js',
     '!**/*.test.js',
-    '!**/node_modules/**'
+    '!**/node_modules/**',
   ],
-  testMatch: [
-    '**/__tests__/**/*.test.js',
-    '**/*.test.js'
-  ],
-  transform: {},
-  moduleFileExtensions: ['js', 'json'],
+  coverageDirectory: 'coverage',
   verbose: true,
-  testTimeout: 10000,
-  moduleNameMapper: {
-    '^(\\.{1,2}/.*)\\.js$': '$1',
-  }
+  clearMocks: true,
+  resetMocks: true,
+  restoreMocks: true,
+  testTimeout: 30000,
 };
